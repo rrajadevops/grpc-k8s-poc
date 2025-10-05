@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: grpc-rest-service-rest
+  namespace: grpc-ns
+  labels:
+    app: grpc-rest-app
+spec:
+  type: ClusterIP
+  selector:
+    app: grpc-rest-app
+  ports:
+  - port: 80
+    targetPort: 8080
+    protocol: TCP
+    name: rest

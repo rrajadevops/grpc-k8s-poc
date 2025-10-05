@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: grpc-rest-nodeport
+  namespace: grpc-ns
+  labels:
+    app: grpc-rest-app
+spec:
+  type: NodePort
+  selector:
+    app: grpc-rest-app
+  ports:
+  - port: 80
+    targetPort: 8080
+    nodePort: 30080
+    protocol: TCP
+    name: rest
+  - port: 50051
+    targetPort: 50051
+    nodePort: 30051
+    protocol: TCP
+    name: grpc

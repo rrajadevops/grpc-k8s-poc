@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grpc-rest-app
+  namespace: grpc-ns
+  labels:
+    app: grpc-rest-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: grpc-rest-app
+  template:
+    metadata:
+      labels:
+        app: grpc-rest-app
+    spec:
+      containers:
+      - name: grpc-rest-app
+        image: grpc-rest-helloworld:1.0
+        imagePullPolicy: Never  # Use local image in Minikube
+        ports:
+        - containerPort: 8080
+          name: rest
+          protocol: TCP
+        - containerPort: 50051
+          name: grpc
+          protocol: TCP
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 10
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "200m"
